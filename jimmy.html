@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>James Limited Company - Car Shop</title>
+  <style>
+    /* Reset some defaults */
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #004080;
+      color: #fff;
+      padding: 10px 20px;
+    }
+    header .logo {
+      font-size: 1.8rem;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    nav ul li {
+      margin-right: 15px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 10px;
+      transition: background-color 0.3s;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background-color: #003060;
+      border-radius: 4px;
+    }
+    main {
+      flex: 1;
+      padding: 20px;
+    }
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .car-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-card img {
+      width: 100%;
+      height: auto;
+    }
+    .car-info {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .car-info h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    .car-info .price {
+      font-weight: bold;
+      color: #007b00;
+      margin-bottom: 10px;
+    }
+    .car-info button {
+      padding: 10px;
+      background-color: #0080ff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .car-info button:hover {
+      background-color: #0059b3;
+    }
+    .cart-section {
+      margin-top: 30px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .cart-section h2 {
+      margin-bottom: 15px;
+    }
+    .cart-items {
+      list-style: none;
+      margin-bottom: 15px;
+    }
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cart-items li button {
+      background: transparent;
+      border: none;
+      color: #ff0000;
+      cursor: pointer;
+    }
+    form.checkout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    form.checkout input, form.checkout button {
+      padding: 10px;
+      font-size: 1rem;
+    }
+    form.checkout input {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    form.checkout button {
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    form.checkout button[disabled] {
+      background-color: #888;
+      cursor: not-allowed;
+    }
+    footer {
+      background-color: #222;
+      color: #ddd;
+      text-align: center;
+      padding: 15px 20px;
+    }
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+      }
+      nav ul li {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">James Limited Company</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#cars">Shop</a></li>
+        <li><a href="#cart">Cart</a></li>
+        <li><a href="#checkout">Checkout</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h1>Welcome to Our Car Shop</h1>
+      <p>Find your dream car today. Luxury, comfort, and affordability in one place.</p>
+      <a href="#cars"><button>Start Shopping</button></a>
+    </section>
+
+    <section id="cars">
+      <h2>Our Cars</h2>
+      <div class="cars-grid">
+        <!-- Example car card -->
+        <div class="car-card" data-id="ford">
+          <img src="images/ford.jpg" alt="Ford car">
+          <div class="car-info">
+            <h3>Ford</h3>
+            <div class="price">KSh 3,000,000</div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+        <!-- Add more cards similarly... -->
+      </div>
+    </section>
+
+    <section id="cart" class="cart-section">
+      <h2>Your Cart</h2>
+      <ul class="cart-items">
+        <!-- dynamically populated -->
+      </ul>
+      <div class="cart-total">Total: KSh <span id="cart-total">0</span></div>
+    </section>
+
+    <section id="checkout">
+      <h2>Checkout</h2>
+      <form class="checkout" id="checkout-form">
+        <label>
+          Full Name
+          <input type="text" name="fullname" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Phone
+          <input type="tel" name="phone" required pattern="[0-9]+" placeholder="e.g. 0712345678">
+        </label>
+        <label>
+          Mpesa Number
+          <input type="tel" name="mpesa" required pattern="[0-9]+" placeholder="e.g. 07XXXXXXXX">
+        </label>
+        <button type="submit" disabled>Submit Purchase</button>
+      </form>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p>James Limited Company is your trusted car dealer in Kenya. We bring luxury, affordability, and comfort in one place. Our mission is to make your dream of owning a car come true.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:support@jameslimited.com">support@jameslimited.com</a></p>
+      <p>Phone: +254 718 788 430</p>
+      <p>Address: Nairobi, Kenya</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 James Limited Company | Produced by <a href="mailto:jamesatuta050@gmail.com" style="color: #ddd;">jamesatuta050@gmail.com</a>
+  </footer>
+
+  <script>
+    const cars = [
+      { id: "ford", name: "Ford", price: 3000000 },
+      { id: "mazda", name: "Mazda", price: 2500000 },
+      { id: "corolla", name: "Corolla", price: 2000000 },
+      { id: "toyota", name: "Toyota", price: 3500000 },
+      { id: "mercedes", name: "Mercedes", price: 7500000 },
+      { id: "bmw", name: "BMW", price: 6800000 },
+      { id: "audi", name: "Audi", price: 6200000 },
+      { id: "jeep", name: "Jeep", price: 8000000 },
+      { id: "james", name: "James", price: 3800000 },
+      { id: "landrover", name: "Land Rover", price: 9500000 },
+      { id: "honda", name: "Honda", price: 3200000 },
+      { id: "porsche", name: "Porsche", price: 12000000 },
+      { id: "tesla", name: "Tesla", price: 15000000 }
+    ];
+
+    const cart = {};
+
+    function updateCartDisplay() {
+      const cartItemsEl = document.querySelector('.cart-items');
+      const totalEl = document.getElementById('cart-total');
+      cartItemsEl.innerHTML = '';
+      let total = 0;
+      for (let id in cart) {
+        const item = cart[id];
+        total += item.price * item.qty;
+        const li = document.createElement('li');
+        li.textContent = `${item.name} x ${item.qty} — KSh ${ (item.price * item.qty).toLocaleString() }`;
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remove';
+        removeBtn.addEventListener('click', () => {
+          delete cart[id];
+          updateCartDisplay();
+          checkCheckoutButton();
+        });
+        li.appendChild(removeBtn);
+        cartItemsEl.appendChild(li);
+      }
+      totalEl.textContent = total.toLocaleString();
+    }
+
+    function checkCheckoutButton() {
+      const btn = document.querySelector('#checkout-form button[type="submit"]');
+      const hasItems = Object.keys(cart).length > 0;
+      btn.disabled = !hasItems;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const addButtons = document.querySelectorAll('.add-to-cart');
+      addButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const car = cars[idx];
+          if (cart[car.id]) {
+            cart[car.id].qty += 1;
+          } else {
+            cart[car.id] = { name: car.name, price: car.price, qty: 1 };
+          }
+          updateCartDisplay();
+          checkCheckoutButton();
+        });
+      });
+
+      const form = document.getElementById('checkout-form');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (Object.keys(cart).length === 0) {
+          alert('Your cart is empty.');
+          return;
+        }
+        // Basic validation (HTML5 attributes help too)
+        // Process the checkout: you could send to your server or show confirmation
+        alert('Thank you, ' + form.fullname.value + '! Your purchase is submitted.');
+        // Reset cart and form
+        for (let key in cart) delete cart[key];
+        updateCartDisplay();
+        checkCheckoutButton();
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
